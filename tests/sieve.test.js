@@ -36,4 +36,13 @@ describe('generatePrimes', () => {
     it('returns the 1000th prime (7919)', () => {
         expect(generatePrimes(1000)[999]).toBe(7919)
     })
+
+      it('generates the first 10,000 primes quickly', () => {
+        const start = performance.now();
+        const primes = generatePrimes(10000);
+        const elapsed = performance.now() - start;
+
+        expect(primes[9999]).toBe(104729);
+        expect(elapsed).toBeLessThan(500);
+    });
 })
