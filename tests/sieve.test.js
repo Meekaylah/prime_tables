@@ -1,4 +1,4 @@
-const { genereatePrimes, sieveUpTo } = require('../src/sieve');
+const { generatePrimes, sieveUpTo } = require('../src/sieve');
 
 describe('sieveUpTo', () => {
     it('returns no primes below 2', () => {
