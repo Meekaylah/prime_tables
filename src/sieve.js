@@ -23,4 +23,22 @@ function sieveUpTo(limit) {
   return primes
 }
 
-module.exports = { sieveUpTo }
+/**
+ * Upper bound for the nth prime (Rosser's theorem, valid for n >= 6)
+ * Guarantees the sieve is big enough to contain n primes
+ */
+function upperBoundForNthPrime(n) {
+  if (n < 6) return 15
+  return Math.ceil(n * (Math.log(n) + Math.log(Math.log(n))))
+}
+
+/**
+ * Returns the first `count` prime numbers
+ */
+function generatePrimes(count) {
+  if (count < 1) return []
+  const limit = upperBoundForNthPrime(count)
+  return sieveUpTo(limit).slice(0, count)
+}
+
+module.exports = { sieveUpTo, generatePrimes, upperBoundForNthPrime }
