@@ -1,8 +1,8 @@
 {
   "name": "prime-tables",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Prints a multiplication table of the first N prime numbers",
+  "main": "src/index.js",
   "scripts": {
     "test": "jest",
     "test:coverage": "jest --coverage",
